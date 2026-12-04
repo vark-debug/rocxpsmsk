@@ -1,0 +1,270 @@
+@use "./variables.scss" as *;
+
+// UXP CSS 支持有限：不支持 gap / box-sizing / line-height / cursor / transform / resize。
+// 间距一律用 margin；控件外观交给 UXP 内置 Spectrum 组件（sp-*）。
+// 百分比宽度在 UXP 不可靠：横向拉伸一律用 flex（父级 align-items: stretch + 子级 flex）。
+
+html,
+body {
+  height: 100vh;
+  background-color: var(--uxp-host-background-color);
+  overflow-x: hidden;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+p {
+  margin: 0;
+  text-align: left;
+}
+
+// UXP 对 label/span 有默认居中样式，须在元素自身覆盖
+label,
+span,
+input,
+select,
+textarea {
+  text-align: left;
+}
+
+// ---- 主面板 ----
+
+.mosaic-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  flex: 1;
+  min-height: 0;
+  padding: 8px;
+  text-align: left;
+  overflow-y: auto;
+}
+
+.mosaic-panel__header {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  flex: none;
+  margin-bottom: 6px;
+}
+
+.mosaic-panel__title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+// ---- 分区 ----
+
+.mosaic-panel__section {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  flex: none;
+  margin-bottom: 10px;
+}
+
+.mosaic-panel__section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 20px;
+  flex: none;
+  margin-bottom: 4px;
+}
+
+.mosaic-panel__section-title {
+  font-size: 11px;
+  color: var(--uxp-host-text-color-secondary);
+}
+
+.mosaic-panel__section-toggle {
+  font-size: 10px;
+  color: #9a9a9a;
+}
+
+// ---- 效果选择：横向等宽图标按钮 ----
+
+.mosaic-panel__effects {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.mosaic-panel__effect {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  padding: 8px 2px 6px;
+  margin-right: 4px;
+  border: 1px solid var(--uxp-host-border-color);
+  border-radius: 4px;
+  color: var(--uxp-host-text-color);
+}
+
+.mosaic-panel__effect:last-child {
+  margin-right: 0;
+}
+
+.mosaic-panel__effect--active {
+  border-color: #2680eb;
+  background-color: rgba(38, 128, 235, 0.12);
+  color: #2680eb;
+}
+
+.mosaic-panel__effect--disabled {
+  opacity: 0.45;
+}
+
+.mosaic-panel__effect-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  margin-bottom: 4px;
+}
+
+// 替换为图片时直接复用这个 class
+.mosaic-panel__effect-img {
+  width: 20px;
+  height: 20px;
+}
+
+.mosaic-panel__effect-label {
+  font-size: 11px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.mosaic-panel__effect-badge {
+  margin-top: 2px;
+  font-size: 9px;
+  color: var(--uxp-host-text-color-secondary);
+}
+
+// ---- 参数 ----
+
+.mosaic-panel__field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  margin-bottom: 8px;
+}
+
+.mosaic-panel__field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2px;
+}
+
+.mosaic-panel__field-label {
+  font-size: 11px;
+}
+
+.mosaic-panel__field-value {
+  font-size: 11px;
+  color: var(--uxp-host-text-color-secondary);
+}
+
+.mosaic-panel__slider {
+  flex: none;
+  align-self: stretch;
+}
+
+.mosaic-panel__slider:disabled {
+  opacity: 0.45;
+}
+
+.mosaic-panel__field-hint {
+  margin-top: 2px;
+  font-size: 10px;
+  color: var(--uxp-host-text-color-secondary);
+}
+
+// ---- 颜色输入 ----
+
+input.mosaic-panel__hex {
+  height: 24px;
+  padding: 0 6px;
+  margin-bottom: 6px;
+  border: 1px solid var(--uxp-host-border-color);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--uxp-host-text-color);
+  font-family: inherit;
+  font-size: 11px;
+}
+
+input.mosaic-panel__hex:disabled {
+  opacity: 0.45;
+}
+
+.mosaic-panel__swatches {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.mosaic-panel__swatch {
+  width: 20px;
+  height: 20px;
+  margin-right: 6px;
+  border: 1px solid var(--uxp-host-border-color);
+  border-radius: 3px;
+}
+
+.mosaic-panel__swatch--active {
+  border: 2px solid #2680eb;
+}
+
+// ---- 主按钮 / 诊断 ----
+
+.mosaic-panel__primary {
+  flex: none;
+  margin-bottom: 4px;
+}
+
+// ---- 状态行 ----
+
+.mosaic-panel__status {
+  flex: none;
+  margin-bottom: 10px;
+  font-size: 10px;
+  color: var(--uxp-host-text-color-secondary);
+}
+
+.mosaic-panel__status--error {
+  color: #e34850;
+}
+
+.mosaic-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.mosaic-panel__secondary {
+  margin-right: 4px;
+  margin-bottom: 4px;
+}
+
+.mosaic-panel__checkbox {
+  display: flex;
+  align-items: center;
+  font-size: 11px;
+}
+
+.mosaic-panel__checkbox input {
+  margin-right: 6px;
+}
