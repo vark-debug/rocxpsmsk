@@ -1,14 +1,6 @@
 /// <reference types="vite/client" />
 
-// TODO - not working in Svelte
-import { HTMLWebViewElement as UXPHTMLWebViewElement } from "@adobe/cc-ext-uxp-types/uxp/index";
 import type { DetailedHTMLProps, HTMLAttributes } from "react";
-
-declare global {
-  interface Window {
-    webview: UXPHTMLWebViewElement;
-  }
-}
 
 // UXP 内置 Spectrum 组件（sp-* 自定义元素）的 JSX 类型声明：
 // 属性较宽泛且无官方 TS 类型，统一用宽松类型承接（具体属性以 UXP 文档为准）。

@@ -148,7 +148,7 @@ const EFFECT_ICONS: Record<EffectKind, ReactNode> = {
   frame: <FrameGlyph />,
 };
 
-/** 参数行：标题 + 当前值 + 滑块（UXP 不支持百分比宽度，拉伸交给 flex） */
+/** 参数行：标题 + 行内提示 + 当前值 + 滑块（UXP 不支持百分比宽度，拉伸交给 flex） */
 const SliderField = ({
   label,
   value,
@@ -171,6 +171,8 @@ const SliderField = ({
   <div className="mosaic-panel__field">
     <div className="mosaic-panel__field-head">
       <span className="mosaic-panel__field-label">{label}</span>
+      {/* 提示紧跟参数名同行显示；超宽截断，不换行、不跳动 */}
+      <span className="mosaic-panel__field-hint">{hint}</span>
       <span className="mosaic-panel__field-value">
         {value}
         {suffix}
@@ -186,7 +188,6 @@ const SliderField = ({
       disabled={disabled}
       onChange={(event) => onChange?.(Number(event.target.value))}
     />
-    {hint ? <span className="mosaic-panel__field-hint">{hint}</span> : null}
   </div>
 );
 
@@ -377,7 +378,6 @@ export const App = () => {
               <div
                 key={option.kind}
                 className={classNames.join(" ")}
-                title={option.description}
                 onClick={() => {
                   if (!busy) setEffect(option.kind);
                 }}
@@ -391,6 +391,10 @@ export const App = () => {
               </div>
             );
           })}
+        </div>
+        {/* 效果说明固定占一行，替代原来的悬停提示，避免界面随鼠标移动跳动 */}
+        <div className="mosaic-panel__effect-hint">
+          {EFFECTS.find((option) => option.kind === effect)?.description}
         </div>
       </div>
 
@@ -424,36 +428,36 @@ export const App = () => {
             <div className="mosaic-panel__field">
               <div className="mosaic-panel__field-head">
                 <span className="mosaic-panel__field-label">色块颜色</span>
+                <span className="mosaic-panel__field-hint">非法值回退白色</span>
                 <span className="mosaic-panel__field-value">{blockColor}</span>
               </div>
-              <input
-                className="mosaic-panel__hex"
-                type="text"
-                value={blockColor}
-                disabled={busy}
-                placeholder="#FFFFFF"
-                onChange={(event) => setBlockColor(event.target.value)}
-              />
-              <div className="mosaic-panel__swatches">
-                {PRESET_COLORS.map((preset) => (
-                  <div
-                    key={preset}
-                    className={`mosaic-panel__swatch${
-                      blockColor.toUpperCase() === preset
-                        ? " mosaic-panel__swatch--active"
-                        : ""
-                    }`}
-                    style={{ backgroundColor: preset }}
-                    title={preset}
-                    onClick={() => {
-                      if (!busy) setBlockColor(preset);
-                    }}
-                  />
-                ))}
+              {/* hex 输入框固定 7 字符宽度，与快速色板同一行 */}
+              <div className="mosaic-panel__color-row">
+                <input
+                  className="mosaic-panel__hex"
+                  type="text"
+                  value={blockColor}
+                  disabled={busy}
+                  placeholder="#FFFFFF"
+                  onChange={(event) => setBlockColor(event.target.value)}
+                />
+                <div className="mosaic-panel__swatches">
+                  {PRESET_COLORS.map((preset) => (
+                    <div
+                      key={preset}
+                      className={`mosaic-panel__swatch${
+                        blockColor.toUpperCase() === preset
+                          ? " mosaic-panel__swatch--active"
+                          : ""
+                      }`}
+                      style={{ backgroundColor: preset }}
+                      onClick={() => {
+                        if (!busy) setBlockColor(preset);
+                      }}
+                    />
+                  ))}
+                </div>
               </div>
-              <span className="mosaic-panel__field-hint">
-                支持 #RRGGBB 或 #RGB，非法值会自动回退白色
-              </span>
             </div>
           </>
         ) : null}
@@ -463,7 +467,7 @@ export const App = () => {
           min={-100}
           max={100}
           disabled={busy}
-          hint="正数向外扩展，负数向内收缩"
+          hint="正数向外，负数向内"
           onChange={setExpandPixels}
         />
       </div>

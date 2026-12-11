@@ -6,6 +6,8 @@
 - 平台：macOS（x64 / arm64）
 - 技术栈：Bolt UXP + Vite + TypeScript + React，人脸检测与像素处理走 hybrid C++（OpenCV + YuNet ONNX）
 
+> 说明：本项目的代码全部由 AI 实现，开发过程的完整对话记录存放在仓库的「对话记录」文件夹中。
+
 ## 功能
 
 **一键检测 + 处理**

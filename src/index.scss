@@ -167,10 +167,12 @@ textarea {
 }
 
 .mosaic-panel__field-label {
+  flex: none;
   font-size: 11px;
 }
 
 .mosaic-panel__field-value {
+  flex: none;
   font-size: 11px;
   color: var(--uxp-host-text-color-secondary);
 }
@@ -184,18 +186,41 @@ textarea {
   opacity: 0.45;
 }
 
+// 参数提示跟在参数名之后同行显示：超宽截断不换行，行高始终稳定
 .mosaic-panel__field-hint {
-  margin-top: 2px;
+  flex: 1;
+  min-width: 0;
+  margin-left: 6px;
+  font-size: 10px;
+  color: var(--uxp-host-text-color-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+// 效果说明固定占一行，替代原来的悬停提示
+.mosaic-panel__effect-hint {
+  flex: none;
+  height: 14px;
+  margin-top: 4px;
   font-size: 10px;
   color: var(--uxp-host-text-color-secondary);
 }
 
 // ---- 颜色输入 ----
 
+// hex 输入框固定宽度（必定 7 字符），与快速色板同一行
+.mosaic-panel__color-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
 input.mosaic-panel__hex {
+  flex: none;
+  width: 50px;
   height: 24px;
   padding: 0 6px;
-  margin-bottom: 6px;
+  margin-right: 6px;
   border: 1px solid var(--uxp-host-border-color);
   border-radius: 4px;
   background: transparent;
@@ -212,7 +237,6 @@ input.mosaic-panel__hex:disabled {
   display: flex;
   flex-direction: row;
   align-items: center;
-  margin-bottom: 4px;
 }
 
 .mosaic-panel__swatch {
