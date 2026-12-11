@@ -53,6 +53,12 @@ cd "/Library/Application Support/Adobe/Adobe Desktop Common/RemoteComponents/UPI
 
 安装后在 Photoshop 菜单 `增效工具（Plugins）` 里打开「ROCXPSMSK」面板。
 
+**备选安装方式（手动拷贝）**
+
+如果 UPIA 或 Adobe Creative Cloud 都无法使用，还可以手动安装：把 `.ccx` 文件的后缀改为 `.zip`，解压后将得到的内容拷贝到 `/Applications/Adobe Photoshop 2026/Plug-ins` 目录下，重启 Photoshop 即可使用。
+
+> 注意：首次启动插件时，macOS 的 Gatekeeper 会拦截未经公证的二进制文件，需要到「系统设置 → 隐私与安全性」中点击「仍要打开」允许其运行。
+
 > 注意：本包内的 hybrid 二进制使用 ad-hoc 签名，只在本机构建、本机安装时可用。换到其他机器如果加载失败，需要自行重新编译并按自己的开发者证书签名，详见下方「已知限制」。
 
 ## 使用
